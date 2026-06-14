@@ -3,6 +3,7 @@ package notification.api.notificationApiService.models.request;
 
 import lombok.Data;
 import notification.api.notificationApiService.exception.ValidationException;
+import notification.api.notificationApiService.models.context.NotificationContextHolder;
 import notification.api.notificationApiService.utils.CommonUtils;
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
@@ -63,6 +64,10 @@ public abstract class BaseSearchDTO<T> {
     }
 
     private void injectTenantId( final Object instance) {
+        if(NotificationContextHolder.getContext().ignoreTenantId()){
+            System.out.println("Ignoring injectTenantId");
+            return ;
+        }
         try {
             Field tenantId= getField(instance.getClass(),"tenantId");
             tenantId.setAccessible(true);

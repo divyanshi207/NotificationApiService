@@ -28,7 +28,7 @@ public class NotificationAuthFilter extends OncePerRequestFilter {
                 response.setStatus(HttpStatus.UNAUTHORIZED.value());
                 response.getWriter().write("Unauthorized Access");
             }
-            NotificationContextHolder.setContext(new NotificationContext(tenantId));
+            NotificationContextHolder.setContext(new NotificationContext(tenantId,false));
         }
         filterChain.doFilter(request, response);
 

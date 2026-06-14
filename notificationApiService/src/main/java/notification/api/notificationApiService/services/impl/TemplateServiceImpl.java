@@ -49,6 +49,8 @@ class TemplateServiceImpl implements TemplateService {
 
     @Override
     public FilterTemplateResponse filterTemplate(TemplateFilterRequest request) {
+        //if this will be on then tenant-id will be ignored and if you comment this out then without correct tenant-id you cannot access it.
+        NotificationContextHolder.ignoreTenantIdInjection();
         Page<Template> templates = templateDao.filterTemplate(
                 request.buildSearch(),
                 request.getPageRequest()
@@ -65,13 +67,5 @@ class TemplateServiceImpl implements TemplateService {
                 templates.getTotalElements()
         );
     }
-
-//    public FilterTemplateResponse filterTemplate(TemplateFilterRequest request) {
-//        Page<Template> templates=templateDao.filterTemplate(request.buildSearch(), request.getPageRequest());
-//        List<TemplateResponseDTO> data=templates.stream().map(TemplateResponseDTO::new).toList();
-//
-//        return new FilterTemplateResponse(data, templates.hasNext(), templates.getTotalElements());
-//    }
-
 
 }

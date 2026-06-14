@@ -12,4 +12,12 @@ public final class NotificationContextHolder {
     public static void clearContext() {
         CONTEXT.remove();
     }
+    public static void ignoreTenantIdInjection(){
+        String tenantId=CONTEXT.get().tenantId();
+        CONTEXT.set(new NotificationContext(tenantId, true ));
+    }
+    public static void ignoreTenantIdInjection(final boolean input){
+        String tenantId=CONTEXT.get().tenantId();
+        CONTEXT.set(new NotificationContext(tenantId,input));
+    }
 }

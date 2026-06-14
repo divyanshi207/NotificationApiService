@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface TemplateRepository extends MongoRepository<Template, UUID> {
     Optional<Template> findByNameIgnoreCaseAndTenantId( String name, UUID tenantId);
+    Optional<Template> findByIdAndTenantId(UUID id,UUID tenantId);
 }

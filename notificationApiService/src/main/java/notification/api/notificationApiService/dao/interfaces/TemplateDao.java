@@ -13,4 +13,8 @@ public interface TemplateDao {
     Template save(Template template);
 
     Page<Template> filterTemplate(Example<Template> templateExample, PageRequest pageRequest);
+
+    Optional<Template> findTenantIdandId(String tenantId,String id);
+
+    void deleteById(String id);
 }

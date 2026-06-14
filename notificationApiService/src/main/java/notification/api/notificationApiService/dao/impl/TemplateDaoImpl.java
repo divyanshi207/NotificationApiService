@@ -34,4 +34,14 @@ class TemplateDaoImpl implements TemplateDao {
     public Page<Template> filterTemplate(final Example<Template> templateExample,final PageRequest pageRequest) {
         return templateRepository.findAll(templateExample, pageRequest);
     }
+
+    @Override
+    public Optional<Template> findTenantIdandId(final String tenantId,final String id) {
+        return templateRepository.findByIdAndTenantId(UUID.fromString(id),UUID.fromString(tenantId));
+    }
+
+    @Override
+    public void deleteById(String id) {
+        templateRepository.deleteById(UUID.fromString(id));
+    }
 }

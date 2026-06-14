@@ -2,8 +2,9 @@ package notification.api.notificationApiService.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import notification.api.notificationApiService.models.request.CreateTemplateRequest;
+import notification.api.notificationApiService.models.request.CreateUpdateTemplateRequest;
 import notification.api.notificationApiService.models.request.TemplateFilterRequest;
+import notification.api.notificationApiService.models.request.UpdateTemplateRequest;
 import notification.api.notificationApiService.models.response.FilterTemplateResponse;
 import notification.api.notificationApiService.models.response.TemplateResponse;
 import notification.api.notificationApiService.services.interfaces.TemplateService;
@@ -18,16 +19,22 @@ public class TemplateController {
     private final TemplateService templateService;
 
     @PostMapping
-    public ResponseEntity<TemplateResponse> createTemplate(@Valid @RequestBody CreateTemplateRequest request){
+    public ResponseEntity<TemplateResponse> createTemplate(@Valid @RequestBody CreateUpdateTemplateRequest request){
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(templateService.createTemplate(request));
     }
-    @GetMapping("/filter")
+    @GetMapping
     public ResponseEntity<FilterTemplateResponse> filterTemplate(@ModelAttribute TemplateFilterRequest request) {
         return ResponseEntity.ok(templateService.filterTemplate(request));
     }
+    @PatchMapping("/{id}")
+    public ResponseEntity<TemplateResponse> updateTemplate(@PathVariable String id,@RequestBody UpdateTemplateRequest request){
+        return ResponseEntity.ok(templateService.updateTemplate(id,request));
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteTemplate(@PathVariable String id){
+        templateService.deleteTemplate(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body("Template deleted Successfully ");
+    }
 
-//    public ResponseEntity<FilterTemplateResponse> filterTemplate(TemplateFilterRequest request){
-//        return ResponseEntity.ok((FilterTemplateResponse) templateService.filterTemplate(request));
-//    }
 }

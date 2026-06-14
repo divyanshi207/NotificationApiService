@@ -1,5 +1,6 @@
 package notification.api.notificationApiService.utils;
 
+import notification.api.notificationApiService.models.context.NotificationContextHolder;
 import org.springframework.util.ObjectUtils;
 
 import java.util.Calendar;
@@ -21,5 +22,9 @@ public final class CommonUtils {
     }
     public static UUID generateUUID() {
         return UUID.randomUUID();
+    }
+
+    public static String getTenantId() {
+        return NotificationContextHolder.getContext().tenantId();
     }
 }

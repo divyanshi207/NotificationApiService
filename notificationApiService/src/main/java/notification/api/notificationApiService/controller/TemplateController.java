@@ -3,14 +3,13 @@ package notification.api.notificationApiService.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import notification.api.notificationApiService.models.request.CreateTemplateRequest;
+import notification.api.notificationApiService.models.request.TemplateFilterRequest;
+import notification.api.notificationApiService.models.response.FilterTemplateResponse;
 import notification.api.notificationApiService.models.response.TemplateResponse;
 import notification.api.notificationApiService.services.interfaces.TemplateService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/template")
@@ -23,4 +22,12 @@ public class TemplateController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(templateService.createTemplate(request));
     }
+    @GetMapping("/filter")
+    public ResponseEntity<FilterTemplateResponse> filterTemplate(@ModelAttribute TemplateFilterRequest request) {
+        return ResponseEntity.ok(templateService.filterTemplate(request));
+    }
+
+//    public ResponseEntity<FilterTemplateResponse> filterTemplate(TemplateFilterRequest request){
+//        return ResponseEntity.ok((FilterTemplateResponse) templateService.filterTemplate(request));
+//    }
 }

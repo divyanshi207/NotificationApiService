@@ -4,15 +4,18 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import notification.api.notificationApiService.constants.ApplicationConstants;
 import notification.api.notificationApiService.models.context.NotificationContext;
 import notification.api.notificationApiService.models.context.NotificationContextHolder;
 import notification.api.notificationApiService.utils.CommonUtils;
+import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+import static notification.api.notificationApiService.constants.ApplicationConstants.X_REQUEST_ID;
 import static notification.api.notificationApiService.constants.ApplicationConstants.X_TENANT_ID;
 
 @Component
@@ -27,6 +30,8 @@ public class NotificationAuthFilter extends OncePerRequestFilter {
             if(CommonUtils.isEmpty(tenantId)){
                 response.setStatus(HttpStatus.UNAUTHORIZED.value());
                 response.getWriter().write("Unauthorized Access");
+                MDC.put(ApplicationConstants.X_REQUEST_ID, String.valueOf(CommonUtils.generateUUID()));
+                response.setHeader(X_REQUEST_ID,String.valueOf(CommonUtils.generateUUID()));
             }
             NotificationContextHolder.setContext(new NotificationContext(tenantId,false));
         }
@@ -34,6 +39,7 @@ public class NotificationAuthFilter extends OncePerRequestFilter {
 
         if (isValidApi(request.getRequestURI())){
             NotificationContextHolder.clearContext();
+            MDC.clear();
         }
 
     }

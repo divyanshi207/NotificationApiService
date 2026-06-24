@@ -1,6 +1,8 @@
 package notification.api.notificationApiService.utils;
 
+import notification.api.notificationApiService.constants.ApplicationConstants;
 import notification.api.notificationApiService.models.context.NotificationContextHolder;
+import org.slf4j.MDC;
 import org.springframework.util.ObjectUtils;
 
 import java.util.Calendar;
@@ -26,5 +28,8 @@ public final class CommonUtils {
 
     public static String getTenantId() {
         return NotificationContextHolder.getContext().tenantId();
+    }
+    public static String getCurrentTraceId() {
+        return MDC.get(ApplicationConstants.X_REQUEST_ID);
     }
 }

@@ -93,7 +93,9 @@ class TemplateServiceImpl implements TemplateService {
     @Override
     public void deleteTemplate(final String id) {
         getTemplateforCurrentTenant(id);
-        templateDao.deleteById(id);
+        templateDao.deleteById(id,()->{
+            throw new ValidationException(TEMPLATE_NOT_EXIST_WITH_ID_ERROR, HttpStatus.BAD_REQUEST.value());
+        });
     }
 
     private Template getTemplateforCurrentTenant(final String id) {

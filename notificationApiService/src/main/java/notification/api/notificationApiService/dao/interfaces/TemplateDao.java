@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public interface TemplateDao {
     Optional<Template> findByTenantIdAndName(final String tenantId, final String tenantName);
@@ -16,5 +17,7 @@ public interface TemplateDao {
 
     Optional<Template> findTenantIdandId(String tenantId,String id);
 
-    void deleteById(String id);
+//    void deleteById(String id);
+
+    void deleteById(String id, Supplier<? extends Throwable> throwable);
 }

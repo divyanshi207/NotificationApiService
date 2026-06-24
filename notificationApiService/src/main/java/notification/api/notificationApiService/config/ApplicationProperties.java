@@ -1,0 +1,16 @@
+package notification.api.notificationApiService.config;
+
+import jakarta.validation.Valid;
+import lombok.Data;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+
+
+@Data
+@Configuration
+public class ApplicationProperties {
+    @Value("${kafka.audit.topic}")
+    private String auditTopic;
+    @Value("${kafka.ingest.topic}")
+    private String ingestTopic;
+}

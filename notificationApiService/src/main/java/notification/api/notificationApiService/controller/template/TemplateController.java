@@ -1,4 +1,4 @@
-package notification.api.notificationApiService.controller;
+package notification.api.notificationApiService.controller.template;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
